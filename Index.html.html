@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women's Cell - Golaghat Commerce College Autonomous</title>
+    
+    <style>
+        /* === BASIC SETTINGS === */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: #f4f7f6; color: #333; }
+
+        /* === ANIMATIONS === */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* === HEADER === */
+        header { background: #4a148c; color: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 6px rgba(0,0,0,0.1);}
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; transition: color 0.3s;}
+        nav a:hover { color: #ff4081; }
+        .admin-btn { background: white; color: #4a148c; padding: 6px 12px; border-radius: 20px; font-weight: bold; cursor: pointer; border: none; }
+
+        /* === HERO SECTION === */
+        .hero { 
+            background: linear-gradient(135deg, #6a1b9a, #4a148c); 
+            color: white; text-align: center; padding: 100px 20px; 
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .hero p { font-size: 1.2rem; opacity: 0.9; }
+
+        /* === OUR PURPOSE (NEW) === */
+        .purpose-section { padding: 60px 5%; text-align: center; background: white; }
+        .purpose-section h2 { color: #4a148c; font-size: 2.2rem; margin-bottom: 20px; }
+        .purpose-section p { max-width: 800px; margin: auto; font-size: 1.1rem; line-height: 1.8; color: #555; }
+
+        /* === UPCOMING PROGRAMS (NEW) === */
+        .upcoming-section { padding: 60px 5%; background: #fce4ec; text-align: center; }
+        .upcoming-section h2 { color: #c2185b; margin-bottom: 30px; font-size: 2.2rem; }
+        .program-card { background: white; padding: 25px; max-width: 600px; margin: 15px auto; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); text-align: left; border-left: 5px solid #ff4081;}
+        .program-card h3 { color: #4a148c; }
+        .date-badge { display: inline-block; background: #ff4081; color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; margin-bottom: 10px; font-weight: bold;}
+
+        /* === EVENTS GALLERY (UPDATED VIEWPOINT & HOVER) === */
+        .gallery-section { padding: 60px 5%; text-align: center; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 30px; }
+        
+        .photo-card { 
+            background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            position: relative; transition: transform 0.3s ease; 
+        }
+        .photo-card:hover { transform: translateY(-10px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        
+        .photo-frame { width: 100%; height: 220px; overflow: hidden; }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .photo-card:hover .photo-frame img { transform: scale(1.1); /* Hover karne par image zoom hogi */ }
+        
+        .photo-info { padding: 15px; text-align: left; }
+        .photo-info h4 { color: #4a148c; font-size: 1.1rem; margin-bottom: 5px; }
+        .photo-info p { color: #666; font-size: 0.9rem; }
+
+        /* Delete Button (Hidden by default) */
+        .delete-btn {
+            display: none; position: absolute; top: 10px; right: 10px; background: #d32f2f; color: white;
+            border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-weight: bold; z-index: 10;
+        }
+        .delete-btn:hover { background: #b71c1c; }
+
+        /* === ADMIN DASHBOARD === */
+        #adminDashboard {
+            display: none; background: #e1bee7; padding: 30px; text-align: left; margin: 40px auto; max-width: 650px; border-radius: 12px; border: 2px solid #8e24aa; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { font-weight: bold; color: #4a148c; display: block; margin-bottom: 5px; }
+        .input-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+        .btn { background: #ff4081; color: white; border: none; padding: 12px 20px; cursor: pointer; border-radius: 6px; font-weight: bold; margin-top: 10px; transition: 0.3s;}
+        .btn:hover { background: #e91e63; }
+
+        /* === LOGIN MODAL === */
+        #loginModal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 1000;
+        }
+        .login-box { background: white; padding: 40px; border-radius: 12px; width: 350px; text-align: center; }
+        .login-box input { width: 100%; margin: 10px 0; padding: 12px; border: 1px solid #ddd; border-radius: 6px; }
+        
+        /* Footer */
+        footer { background: #222; color: #aaa; text-align: center; padding: 20px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Women's Cell GCCA</div>
+        <nav>
+            <a href="#purpose">About</a>
+            <a href="#upcoming">Programs</a>
+            <a href="#gallery">Gallery</a>
+            <button class="admin-btn" onclick="openLogin()">Admin Login</button> 
+        </nav>
+    </header>
+
+    <section class="hero reveal">
+        <h1>Empowering Voices, Inspiring Futures</h1>
+        <p>A safe, inclusive, and progressive space for the female students and staff of Golaghat Commerce College Autonomous.</p>
+    </section>
+
+    <div id="adminDashboard">
+        <h2 style="color: #4a148c; border-bottom: 2px solid #fff; padding-bottom: 10px; margin-bottom: 20px;">⚙️ Admin Control Panel</h2>
+        
+        <div class="input-group">
+            <label>1. Select Event Photo (PC/Phone)</label>
+            <input type="file" id="imageInput" accept="image/png, image/jpeg, image/jpg">
+        </div>
+        
+        <div class="input-group">
+            <label>2. Event Title</label>
+            <input type="text" id="eventTitle" placeholder="e.g., Women in Business Seminar">
+        </div>
+
+        <div class="input-group">
+            <label>3. Short Description / Date</label>
+            <input type="text" id="eventDesc" placeholder="e.g., Held on 15th Nov, focused on startups.">
+        </div>
+        
+        <button class="btn" onclick="uploadLocalPhoto()">➕ Publish Event</button>
+        <button class="btn" style="background: #555; float: right;" onclick="logout()">Logout</button>
+    </div>
+
+    <section id="purpose" class="purpose-section reveal">
+        <h2>Our Purpose & Mission</h2>
+        <p>The Women's Cell at Golaghat Commerce College Autonomous is dedicated to promoting gender equality, ensuring a safe campus environment, and providing opportunities for personal and professional growth. We actively organize workshops, health camps, and leadership seminars to build confidence and awareness among our students.</p>
+    </section>
+
+    <section id="upcoming" class="upcoming-section reveal">
+        <h2>Upcoming Programs</h2>
+        
+        <div class="program-card">
+            <span class="date-badge">March 25, 2026</span>
+            <h3>"Example" - Cyber Security & Digital Safety Workshop</h3>
+            <p>An interactive session with experts to teach students how to stay safe online, secure their social media, and report cyberbullying.</p>
+        </div>
+
+        <div class="program-card">
+            <span class="date-badge">April 10, 2026</span>
+            <h3>"Example" - Self-Defense Training Camp</h3>
+            <p>A 2-day physical training camp focused on basic self-defense techniques. Comfortable sports attire is recommended.</p>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery-section reveal">
+        <h2 style="color: #4a148c; font-size: 2.2rem; margin-bottom: 10px;">Event Highlights & Memories</h2>
+        <p style="color: #666; margin-bottom: 30px;">Glimpses of our past activities and successful seminars.</p>
+        
+        <div class="gallery-grid" id="photoContainer">
+            <div class="photo-card">
+                <button class="delete-btn" onclick="deleteEvent(this)">Delete 🗑️</button>
+                <div class="photo-frame">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80" alt="Seminar">
+                </div>
+                <div class="photo-info">
+                    <h4>Women Empowerment Seminar</h4>
+                    <p>Discussing modern challenges and educational growth.</p>
+                </div>
+            </div>
+
+            <div class="photo-card">
+                <button class="delete-btn" onclick="deleteEvent(this)">Delete 🗑️</button>
+                <div class="photo-frame">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=500" alt="Workshop">
+                </div>
+                <div class="photo-info">
+                    <h4>Leadership Workshop</h4>
+                    <p>Group activity focusing on team building.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="loginModal">
+        <div class="login-box">
+            <h2 style="color: #4a148c; margin-bottom: 20px;">Admin Access</h2>
+            <input type="text" id="username" placeholder="Username (admin)">
+            <input type="password" id="password" placeholder="Password (1234)">
+            <button class="btn" style="width: 100%;" onclick="checkLogin()">Login securely</button>
+            <button class="btn" style="width: 100%; background: transparent; color: #555; border: 1px solid #ccc;" onclick="closeLogin()">Cancel</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Women's Cell, Golaghat Commerce College Autonomous | By - Department of business management</p>
+    </footer>
+
+    <script>
+        // --- ANIMATION LOGIC (Fade in on scroll) ---
+        function revealOnScroll() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100; // Kab animation shuru ho
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll(); // Page load hote hi ek baar run karega
+
+        // --- LOGIN & ADMIN LOGIC ---
+        let isAdminLoggedIn = false;
+
+        function openLogin() { document.getElementById("loginModal").style.display = "flex"; }
+        function closeLogin() { document.getElementById("loginModal").style.display = "none"; }
+
+        function checkLogin() {
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+
+            if(user === "admin" && pass === "1234") {
+                isAdminLoggedIn = true;
+                closeLogin();
+                document.getElementById("adminDashboard").style.display = "block";
+                toggleDeleteButtons(true); // Delete buttons on kar do
+                document.getElementById("adminDashboard").scrollIntoView({behavior: "smooth"}); 
+            } else {
+                alert("Incorrect Credentials!");
+            }
+        }
+
+        function logout() {
+            isAdminLoggedIn = false;
+            document.getElementById("adminDashboard").style.display = "none";
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+            toggleDeleteButtons(false); // Delete buttons hide kar do
+            alert("Logged out securely.");
+        }
+
+        // --- HIDE/SHOW DELETE BUTTONS ---
+        function toggleDeleteButtons(show) {
+            let deleteBtns = document.querySelectorAll('.delete-btn');
+            deleteBtns.forEach(btn => {
+                btn.style.display = show ? "block" : "none";
+            });
+        }
+
+        // --- DELETE EVENT FUNCTION ---
+        function deleteEvent(buttonElement) {
+            // Confirm popup aayega delete karne se pehle
+            if(confirm("Are you sure you want to delete this event?")) {
+                let cardToDelete = buttonElement.parentElement; // Photo card div ko pakda
+                cardToDelete.remove(); // Screen se gayab kar diya
+            }
+        }
+
+        // --- UPLOAD ADVANCED FUNCTION ---
+        function uploadLocalPhoto() {
+            let fileInput = document.getElementById("imageInput");
+            let title = document.getElementById("eventTitle").value;
+            let desc = document.getElementById("eventDesc").value;
+            
+            if(!fileInput.files[0]) {
+                alert("Please select a photo first!");
+                return;
+            }
+            if(title === "") {
+                alert("Please enter an Event Title!");
+                return;
+            }
+
+            let selectedFile = fileInput.files[0];
+            let tempImageUrl = URL.createObjectURL(selectedFile);
+            
+            // Naya Card HTML Structure Banana
+            let newCard = document.createElement("div");
+            newCard.className = "photo-card";
+            
+            // Delete Button, Image, Title aur Description ko combine karna
+            newCard.innerHTML = `
+                <button class="delete-btn" style="display: block;" onclick="deleteEvent(this)">Delete 🗑️</button>
+                <div class="photo-frame">
+                    <img src="${tempImageUrl}" alt="${title}">
+                </div>
+                <div class="photo-info">
+                    <h4>${title}</h4>
+                    <p>${desc}</p>
+                </div>
+            `;
+
+            // Gallery mein sabse aage (top par) add karna
+            let gallery = document.getElementById("photoContainer");
+            gallery.insertBefore(newCard, gallery.firstChild);
+
+            // Inputs ko wapas khali karna
+            fileInput.value = ""; 
+            document.getElementById("eventTitle").value = "";
+            document.getElementById("eventDesc").value = "";
+            
+            alert("Event Published Successfully!");
+        }
+    </script>
+
+</body>
+</html>
